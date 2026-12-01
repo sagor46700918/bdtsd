@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prime Top Up</title>
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prime Top Up">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#141a2b;--mut:#6b7488;--bd:#e3e7f0;--red:#e60000;--soft:#ffecec;--ok:#12803c;--okb:#e2f6e9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1320;--card:#1a2033;--tx:#eef1fa;--mut:#9aa3ba;--bd:#2b3350;--soft:#3a1a22;--okb:#12301f;--ok:#4cd98a}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Noto Sans Bengali",Segoe UI,sans-serif;font-size:15px}
+#app{max-width:520px;margin:0 auto;padding-bottom:96px;min-height:100vh}
+body.adm #app{max-width:1000px;padding-bottom:30px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
+.logo{font-weight:900;font-size:20px;letter-spacing:.5px;color:var(--red)}.logo b{color:var(--tx)}
+.pill{background:var(--red);color:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:700;cursor:pointer}
+.av{width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--red);display:inline-flex;align-items:center;justify-content:center;font-weight:800;margin-left:8px;cursor:pointer}
+.w{padding:14px}.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:18px}h3{margin:0 0 8px;font-size:16px}.mut{color:var(--mut);font-size:13px}
+.btn{display:block;width:100%;background:var(--red);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:700;font-size:15px;cursor:pointer;text-align:center}
+.btn.s{display:inline-block;width:auto;padding:7px 12px;font-size:13px;border-radius:9px}.btn.g{background:var(--soft);color:var(--red)}.btn.d{background:#444}
+input,select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:11px;padding:12px;font:inherit;margin:4px 0 10px}
+label{font-weight:600;font-size:13px}textarea{min-height:80px}
+.ban{background:linear-gradient(135deg,#b00000,#ff3b3b 60%,#ffb300);color:#fff;border-radius:16px;padding:22px 16px;font-weight:900;font-size:21px;line-height:1.3;margin-bottom:14px}
+.note{background:var(--soft);color:var(--red);border-radius:12px;padding:9px 12px;margin-bottom:14px;overflow:hidden;white-space:nowrap;font-weight:600}
+.note span{display:inline-block;padding-left:100%;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-100%)}}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pc{background:var(--card);border:1px solid var(--bd);border-bottom:3px solid var(--red);border-radius:14px;padding:10px 6px;text-align:center;cursor:pointer;font-weight:600;font-size:13px}
+.pc i{display:flex;aspect-ratio:1;overflow:hidden;border-radius:10px;background:linear-gradient(135deg,#8a0000,#e60000);align-items:center;justify-content:center;font-size:34px;font-style:normal;margin-bottom:8px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd)}.li:last-child{border:0}
+.tag{border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700;background:var(--okb);color:var(--ok);white-space:nowrap}
+.tag.P{background:#fff3cd;color:#8a6500}.tag.C{background:var(--soft);color:var(--red)}
+nav.b{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));z-index:6}
+nav.b a{flex:1;text-align:center;font-size:11px;color:var(--mut);text-decoration:none;font-weight:600}nav.b a.on{color:var(--red)}nav.b a span{display:block;font-size:20px}
+nav.b a.plus span{background:var(--red);color:#fff;width:50px;height:50px;border-radius:50%;margin:-26px auto 2px;line-height:50px;font-size:28px}
+.fab{position:fixed;right:14px;bottom:96px;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none;z-index:6;box-shadow:0 4px 14px #e6000066}
+.opt{border:2px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;cursor:pointer;font-weight:600}.opt.on{border-color:var(--red);background:var(--soft)}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;margin:8px 0}.bar div{height:100%;background:#f5b700}
+.rk{background:linear-gradient(135deg,#3b4558,#7b8aa3);color:#fff;border-radius:16px;padding:18px;text-align:center;margin-bottom:14px}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.st .card{margin:0}.st b{font-size:19px;display:block}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--bd)}.tabs button{white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}.sc{overflow-x:auto}
+#mo{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:20;padding:14px}#mo.on{display:flex}
+#mo>div{background:var(--card);border-radius:16px;padding:16px;width:100%;max-width:460px;max-height:90vh;overflow:auto}
+#ts{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:12px;z-index:30;display:none;max-width:90%}
+.pc i img,.ph img{width:100%;height:100%;object-fit:cover}.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none}.sl::-webkit-scrollbar{display:none}.sl a{flex:0 0 100%;scroll-snap-align:center}.sl img{flex:0 0 100%;width:100%;scroll-snap-align:center;aspect-ratio:16/7;object-fit:cover;display:block}.dots{text-align:center;margin:6px 0 14px}.dots b{display:inline-block;width:18px;height:4px;border-radius:2px;background:var(--bd);margin:0 3px}.dots b.on{background:var(--red)}.ri{width:44px;height:44px;border-radius:50%;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:none;margin-right:10px}.ri img{width:100%;height:100%;object-fit:contain}.ph{width:64px;height:64px;border-radius:12px;background:var(--bg);border:1px dashed var(--bd);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;font-size:28px;flex:none}
+.av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}nav.b{border-radius:24px 24px 0 0;box-shadow:0 -6px 24px #0000001a;padding-top:10px}nav.b a{font-size:12px;font-weight:700}nav.b a span{display:flex;justify-content:center;font-size:inherit;margin-bottom:3px}nav.b a.plus span{width:62px;height:62px;line-height:normal;align-items:center;margin:-36px auto 3px;border:6px solid var(--card);box-shadow:0 6px 16px #e6000055}a.btn{text-decoration:none}@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes glow{0%,100%{filter:drop-shadow(0 0 5px #ffc94d55)}50%{filter:drop-shadow(0 0 16px #ffc94dcc)}}@keyframes shm{to{background-position:-200% 0}}@keyframes shn{0%{left:-70%}60%,100%{left:130%}}@keyframes pgin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes bnc{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}@keyframes rin{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+#app.go .pg{animation:pgin .4s ease both}nav.b a.pop svg{animation:bnc .5s ease}
+.rk{position:relative;overflow:hidden}.rk::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,#ffffff40,transparent);animation:shn 3.6s ease-in-out infinite;pointer-events:none}.rk>img{animation:flt 3s ease-in-out infinite,glow 2.4s ease-in-out infinite}
+.bar div{background:linear-gradient(90deg,#f5b700,#ffe27a,#f5b700);background-size:200% 100%;animation:shm 1.4s linear infinite;transition:width 1.6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 10px #f5b700aa}
+#app.go .rr{animation:rin .55s ease both;animation-delay:calc(var(--i)*90ms)}.rr .ri{animation:flt 3s ease-in-out infinite;animation-delay:calc(var(--i)*-.4s)}
+.gl{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;font-weight:800;font-size:12px;border:1px solid #ffffff80;position:relative;overflow:hidden;backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 #ffffffcc,0 4px 12px #00000022;white-space:nowrap}.gl::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffffcc,transparent);animation:shn 3s ease-in-out infinite}
+.gl.cur{background:linear-gradient(135deg,#ffd45e,#ff9f1a);color:#6b3d00}.gl.lk{background:linear-gradient(135deg,#ffffffcc,#c3cbe0aa);color:#4a5570}.gl.un{background:linear-gradient(135deg,#7ff0a8,#22c066);color:#06502a}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes ldm{0%{margin-left:-40%}100%{margin-left:100%}}
+.avw{position:relative;display:inline-flex;padding:3px;margin-left:8px;border-radius:50%;flex:none}.avw::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#e60000,#ffb300 35%,#e6000000 65%,#e60000);animation:spin 2.6s linear infinite}
+.avw>.av,.avw>.ri{position:relative;margin:0;border:2px solid var(--card)}.avw.big{padding:5px;margin:0}.avw.sm{padding:2px;margin:0 10px 0 0}.avw.sm::before{animation-duration:3.4s}
+.orb{position:absolute;inset:-5px;border-radius:50%;animation:spin 4s linear infinite;pointer-events:none}.orb::before{content:"";position:absolute;top:0;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#ffd45e;box-shadow:0 0 8px #ffd45e}
+.splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(160deg,#6b0000,#e60000 55%,#ff7a00);color:#fff;text-align:center;z-index:50}
+.splash .g{font-size:64px;animation:flt 2.2s ease-in-out infinite,glow 2s ease-in-out infinite}.splash .w1{font-size:20px;letter-spacing:6px;font-weight:600;opacity:.9;animation:pgin .8s ease both}.splash .w2{font-size:36px;font-weight:900;animation:pgin .8s .25s ease both}
+.splash .ld{width:150px;height:5px;border-radius:3px;background:#ffffff40;overflow:hidden;margin-top:18px}.splash .ld i{display:block;height:100%;width:40%;border-radius:3px;background:#fff;animation:ldm 1.1s ease-in-out infinite}
+.note{padding:0;display:flex;align-items:center}.note .nl{background:var(--red);color:#fff;padding:10px 12px;flex:none;font-style:italic;letter-spacing:1px;border-radius:12px 0 0 12px}.note .mq{flex:1;overflow:hidden;padding:10px 0}.note .nx{font-style:normal;padding:0 12px;cursor:pointer;flex:none}
+#pop{position:fixed;inset:0;background:#000a;z-index:60;display:flex;align-items:center;justify-content:center;padding:18px;animation:pgin .35s ease both}
+.pcd{position:relative;background:var(--card);border-radius:14px;width:100%;max-width:420px;margin-bottom:26px;box-shadow:0 12px 40px #0008}.pcd .pi img{width:100%;display:block;border-radius:14px 14px 0 0}.pcd .pf{height:150px;border-radius:14px 14px 0 0;background:linear-gradient(135deg,#6b0000,#e60000 60%,#ff7a00);color:#ffd45e;font-weight:900;font-size:28px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+.pcd .pt{padding:16px;font-size:20px;line-height:1.65}.pcd .pb{background:#3b82f6;color:#fff;border:0;border-radius:8px;padding:10px 18px;margin:0 16px 30px;display:inline-block;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}
+.pcd .px{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);background:var(--red);color:#fff;border:0;border-radius:30px;padding:13px 32px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 6px 16px #e6000066;white-space:nowrap}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}#app{position:fixed;top:env(safe-area-inset-top,0px);bottom:0;left:0;right:0;width:100%;max-width:520px;margin:0 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}header{top:0}
+nav.b{transform:translateZ(0);will-change:transform}
+</style></head><body>
+<div id="app"></div><nav class="b" id="nv" style="display:none"></nav><div id="mo"></div><div id="ts"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const id=()=>Math.random().toString(36).slice(2,9),T=x=>'৳'+x,D=t=>new Date(t).toLocaleString();
+let S;try{S=JSON.parse(null)}catch(e){}
+if(!S)S={me:null,users:[],orders:[],deps:[],
+settings:{notice:'সু-খবর! এখন থেকে ২৪ ঘণ্টা টপ-আপ করলে অটোমেটিক ডেলিভারি। সঠিক আইডি কোডে অর্ডার করুন।',banner:'PRIME TOP UP\nসহজে ও দ্রুত গেম টপ-আপ',tg:'https://t.me/',grp:'https://t.me/',bkash:'01XXXXXXXXX',nagad:'01XXXXXXXXX',apw:'admin123',
+ranks:'Bronze|0\nSilver|101\nGold|1001\nPlatinum|5001\nDiamond|10001\nHeroic|25001\nMaster|50001\nGrand Master|100001'},
+products:[
+{id:'p1',name:'UID Topup [BD]',emo:'💎',type:'uid',on:1,pk:[{n:'25 Diamond',p:20},{n:'115 Diamond',p:80},{n:'240 Diamond',p:160},{n:'610 Diamond',p:400},{n:'1240 Diamond',p:800}],codes:[]},
+{id:'p2',name:'UniPin Voucher BD',emo:'🎟️',type:'code',on:1,pk:[{n:'100 Diamond Voucher',p:85},{n:'500 Diamond Voucher',p:410}],codes:['DEMO-CODE-0001','DEMO-CODE-0002']},
+{id:'p3',name:'Weekly Offer',emo:'📅',type:'uid',on:1,pk:[{n:'Weekly',p:160},{n:'Weekly Lite',p:45}],codes:[]},
+{id:'p4',name:'Monthly Offer',emo:'🗓️',type:'uid',on:1,pk:[{n:'Monthly',p:780}],codes:[]},
+{id:'p5',name:'Level Up Pass',emo:'🚀',type:'uid',on:1,pk:[{n:'Level 6',p:40},{n:'Level 10',p:70},{n:'Level 15',p:100}],codes:[]}]};
+const st=S.settings;if(!st.rk)st.rk=st.ranks.split('\n').map(l=>{const[n,m]=l.split('|');return{n:n.trim(),min:+m||0,img:''}}).filter(r=>r.n);if(!st.slides)st.slides=[];
+const save=()=>{try{localStorage.setItem('pz1',JSON.stringify(S))}catch(e){toast('Storage full - use smaller photos')}};
+let SL;const pim=p=>p.img?'<img src="'+p.img+'" alt="">':(p.emo||'🎮');
+function slideV(){const s=S.settings;if(!s.slides.length)return '<div class="ban">'+E(s.banner).replace(/\n/g,'<br>')+'</div>';
+return '<div class="sl" id="sl" onscroll="sdot()">'+s.slides.map(x=>x.link?'<a href="'+E(x.link)+'" target="_blank" rel="noopener"><img src="'+x.img+'" alt=""></a>':'<img src="'+x.img+'" alt="">').join('')+'</div><div class="dots" id="dt">'+s.slides.map((_,i)=>'<b class="'+(i?'':'on')+'"></b>').join('')+'</div>'}
+function sdot(){const e=$('#sl');if(!e)return;const i=Math.round(e.scrollLeft/e.clientWidth);document.querySelectorAll('#dt b').forEach((b,j)=>b.classList.toggle('on',i===j))}
+
+let ADM=false,tab='dash',sel={};
+const me=()=>S.users.find(u=>u.id===S.me);
+const spend=u=>S.orders.filter(o=>o.uid===u&&o.st!=='C').reduce((a,o)=>a+o.p,0);
+const ranks=()=>S.settings.rk.slice().sort((a,b)=>a.min-b.min);
+function toast(m){const t=$('#ts');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2400)}
+function M(h){const m=$('#mo');m.innerHTML='<div>'+h+'</div>';m.classList.add('on')}
+function X(){$('#mo').classList.remove('on')}
+$('#mo').onclick=e=>{if(e.target.id==='mo')X()};
+const BASE='home';
+const cur=()=>location.hash.slice(1)||BASE;
+const hd=()=>(history.state&&history.state.d)||0;
+function go(h){h=h||BASE;if(h===cur())return R();
+ if(h===BASE){const d=hd();if(d>0)history.go(-d);else{history.replaceState({d:0},'','#'+BASE);R()}}
+ else if(cur()===BASE){history.pushState({d:1},'','#'+h);R()}
+ else if(cur().startsWith('p-')){history.pushState({d:hd()+1},'','#'+h);R()}
+ else{history.replaceState({d:hd()},'','#'+h);R()}}
+let RT;const RS=()=>{clearTimeout(RT);RT=setTimeout(R,0)};window.onhashchange=RS;window.onpopstate=RS;
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){e.preventDefault();go(a.getAttribute('href').slice(1))}});
+if(cur()!==BASE){const c=cur();history.replaceState({d:0},'','#'+BASE);history.pushState({d:1},'','#'+c)}else history.replaceState({d:0},'')
+function R(){if(!READY){$('#nv').style.display='none';$('#app').innerHTML='<div class="splash"><div class="g">💎</div><div class="w1">Welcome</div><div class="w2">Prime Top Up</div><div class="ld"><i></i></div></div>';return}
+ const h=location.hash.slice(1)||'home',[a,b]=h.split('-');document.body.classList.toggle('adm',a==='admin');
+ const A=$('#app');
+ const u=me();
+ if(['orders','codes','add','account'].includes(a)&&!u){go('login');return}
+ let v='';
+ if(a==='login')v=loginV();else if(a==='register')v=regV();else if(a==='p')v=prodV(b);
+ else if(a==='orders')v=ordersV();else if(a==='codes')v=codesV();else if(a==='add')v=addV();else if(a==='account')v=accV();else v=homeV();
+ const need=+S.settings.ver>APPV;if(need&&/^y/i.test(String(S.settings.force))){A.className='';$('#nv').style.display='none';A.innerHTML=updV();return}const ch=a!==LASTR;A.className=ch?'go':'';LASTR=a;A.innerHTML=hdr()+(need?updBar():'')+'<div class="pg">'+v+'</div>'+'<a class="fab" href="'+E(S.settings.tg)+'" target="_blank" rel="noopener">🎧</a>';
+ navUp(a,ch);if(a==='home'&&!POPD)setTimeout(showPop,350);if(ch)$('#app').scrollTop=0;clearInterval(SL);const sl=$('#sl');if(sl&&sl.children.length>1)SL=setInterval(()=>{const x=$('#sl');if(!x)return clearInterval(SL);x.scrollTo({left:(Math.round(x.scrollLeft/x.clientWidth)+1)%x.children.length*x.clientWidth,behavior:'smooth'})},3500);pwEye();anim(ch)}
+function hdr(){const u=me();return '<header><div class="logo" onclick="go(\'home\')">◆ PRIME <b>TOP UP</b></div><div style="display:flex;align-items:center">'+
+(u?'<button class="pill" onclick="go(\'add\')">'+T(u.bal)+'</button><span class="avw" onclick="go(\'account\')"><i class="orb"></i><span class="av">'+(u.photo?'<img src="'+E(u.photo)+'" alt="">':E(u.name[0]||'U').toUpperCase())+'</span></span>':'<button class="pill" onclick="go(\'login\')">Login</button>')+'</div></header>'}
+function nav(a){const l=(h,i,t,c)=>'<a href="#'+h+'" data-h="'+h+'" class="'+(a===h?'on ':'')+(c||'')+'"><span>'+i+'</span>'+t+'</a>';
+return l('home','<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>','Home')+l('orders','<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>','My Orders')+l('add','<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>','Add Money','plus')+l('codes','<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h6M7 14h10"/></svg>','My Codes')+l('account','<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3.5 8 7"/></svg>','My Account')}
+function homeV(){const s=S.settings,rec=S.feed;
+return '<div class="w">'+(NO||!s.notice?'':'<div class="note" id="nt"><b class="nl">NOTICE</b><div class="mq"><span>'+E(s.notice)+'</span></div><i class="nx" onclick="NO=1;$(\'#nt\').remove()">✕</i></div>')+''+slideV()+
+'<div class="row" style="margin-bottom:14px"><a class="btn" href="'+E(s.tg)+'" target="_blank" rel="noopener">✈ Support</a><a class="btn" href="'+E(s.grp)+'" target="_blank" rel="noopener">👥 Join Group</a></div>'+
+'<h2 style="text-align:center">FF ~ TOPUP</h2><div class="grid" style="margin-bottom:18px">'+S.products.filter(p=>p.on).map(p=>'<div class="pc" onclick="go(\'p-'+p.id+'\')"><i>'+pim(p)+'</i>'+E(p.name)+'</div>').join('')+'</div>'+
+'<div class="card"><h2>Recent Orders <span class="tag">Live</span></h2>'+(rec.map(o=>'<div class="li"><div style="display:flex;align-items:center;min-width:0">'+avh(o)+'<div><b>'+E(o.un)+'</b><div class="mut">'+E(o.pn+' - '+o.kn)+' - '+T(o.p)+'</div></div></div><span class="tag '+o.st+'">'+({D:'Done',P:'Pending',C:'Cancel'})[o.st]+'</span></div>').join('')||'<div class="mut">No orders yet</div>')+'</div></div>'}
+function authV(t,sub,f,foot){return '<div class="w"><div class="mut" style="color:var(--red);font-weight:700">● SECURE ACCOUNT ACCESS</div><h1 style="margin:6px 0">'+t+'</h1><div class="mut" style="margin-bottom:14px">'+sub+'</div><div class="card">'+f+'</div>'+foot+'<p class="mut" style="text-align:center;font-size:11px">v'+APPV+'</p></div>'}
+function loginV(){return authV('Welcome <span style="color:var(--red)">Back</span>','Fast, secure and simple access to your Prime Top Up account.',
+'<button class="btn" style="margin-bottom:12px;background:#fff;color:#3c4043;border:1px solid #dadce0;display:flex;align-items:center;justify-content:center;gap:10px" onclick="gsign()"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</button><div class="mut" style="text-align:center;margin-bottom:10px">OR CONTINUE WITH EMAIL</div><label>Email address</label><input id="le" type="email" placeholder="Enter your email"><label>Password</label><input id="lp" type="password" placeholder="Enter your password"><button class="btn" onclick="login()">Sign In</button><p class="mut" style="text-align:center;margin:12px 0 0"><span style="color:var(--red);font-weight:700;cursor:pointer" onclick="forgot()">Forgot password?</span></p><p class="mut" style="text-align:center">New user? <a href="#register" style="color:var(--red);font-weight:700">Create an account</a></p>',
+'')}
+function regV(){return authV('Create your <span style="color:var(--red)">account</span>','Register once for faster orders and secure wallet access.',
+'<button class="btn" style="margin-bottom:12px;background:#fff;color:#3c4043;border:1px solid #dadce0;display:flex;align-items:center;justify-content:center;gap:10px" onclick="gsign()"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</button><div class="mut" style="text-align:center;margin-bottom:10px">OR CONTINUE WITH EMAIL</div><label>Full name</label><input id="rn" placeholder="Enter your full name"><label>Phone number</label><input id="rph" type="tel" placeholder="Enter phone number"><label>Email address</label><input id="re" type="email" placeholder="Enter your email"><label>Password</label><input id="rp" type="password" placeholder="Create password"><label>Confirm password</label><input id="rp2" type="password" placeholder="Repeat password"><button class="btn" onclick="reg()">Create Account</button><p class="mut" style="text-align:center">Already have an account? <a href="#login" style="color:var(--red);font-weight:700">Sign in</a></p>','')}
+function login(){const e=$('#le').value.trim(),p=$('#lp').value;if(!e||!p)return toast('Enter email and password');A.signInWithEmailAndPassword(e,p).then(()=>go('home')).catch(()=>toast('Wrong email or password'))}
+function reg(){const n=$('#rn').value.trim(),ph=$('#rph').value.trim(),e=$('#re').value.trim().toLowerCase(),p=$('#rp').value;
+ if(!n||!e||p.length<6)return toast('Fill all fields (password 6+ chars)');if(p!==$('#rp2').value)return toast('Passwords do not match');
+ CREATING=1;const mk=uid=>nextPin().then(pin=>DB.ref('users/'+uid).set({name:n,phone:ph,email:e,pin,ban:false,at:Date.now()}));
+ A.createUserWithEmailAndPassword(e,p).then(c=>mk(c.user.uid)).then(()=>go('home'))
+ .catch(x=>{if(x.code!=='auth/email-already-in-use')throw x;
+  return A.signInWithEmailAndPassword(e,p).then(c=>DB.ref('users/'+c.user.uid).once('value').then(sn=>sn.exists()?0:mk(c.user.uid))).then(()=>go('home'))
+  .catch(y=>{if(/wrong-password|invalid-credential|invalid-login/.test(y.code)){RE=e;return M('<h2>Email already used</h2><p class="mut">This email already has a login. Send a password reset link to '+E(e)+'?</p><button class="btn" onclick="fpw()">Send reset link</button>')}throw y})})
+ .catch(x=>toast('Error: '+(x.code||x.message))).finally(()=>{CREATING=0})}
+function gsign(){CREATING=1;A.signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(async r=>{const u=r.user,ref=DB.ref('users/'+u.uid),x=await ref.once('value');if(!x.exists()){const pin=await nextPin();await ref.set({name:u.displayName||'User',phone:'',photo:u.photoURL||'',email:u.email||'',pin,ban:false,at:Date.now()})}go('home')}).catch(x=>{if(x.code!=='auth/popup-closed-by-user')toast('Google sign-in failed: '+(x.code||x.message))}).finally(()=>{CREATING=0})}
+let LASTR='',SYN='',MYAV='',CREATING=0,HAD='',RECV='',RE='',NO=0,POPD=0;const VB='<svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1d9bf0"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';const APPV=8;
+function recover(u){nextPin().then(pin=>DB.ref('users/'+u.uid).set({name:u.displayName||(u.email||'User').split('@')[0],phone:'',photo:u.photoURL||'',email:u.email||'',pin,ban:false,at:Date.now()})).catch(er)}
+function forgot(){const e=($('#le')||{}).value;if(!e||!e.trim())return toast('Enter your email first');A.sendPasswordResetEmail(e.trim()).then(()=>toast('Reset link sent. Check your email')).catch(x=>toast('Error: '+(x.code||x.message)))}
+function fpw(){A.sendPasswordResetEmail(RE).then(()=>{X();toast('Reset link sent. Check your email')}).catch(er)}
+function upd(){const l=S.settings.vlink;location.href=l?l:location.pathname+'?v='+Date.now()}
+const updM=()=>E(S.settings.vmsg||'A new version is available. Please update.');
+const updV=()=>'<div class="splash"><div class="g">🚀</div><div class="w1">Update required</div><div style="max-width:300px;opacity:.95">'+updM()+'</div><button class="pill" style="background:#fff;color:#e60000;margin-top:18px;font-size:16px" onclick="upd()">Update now</button></div>';
+const updBar=()=>'<div class="note" style="margin:10px 14px 0;cursor:pointer" onclick="upd()"><span>'+updM()+' - tap to update</span></div>';const AV={};
+const IC={lock:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9zm-8-2a3 3 0 0 1 6 0v2H9z"/></svg>',star:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg>',ok:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>'};
+const gl=(j,i)=>j<i?'<span class="gl un">'+IC.ok+'Unlocked</span>':j===i?'<span class="gl cur">'+IC.star+'Current</span>':'<span class="gl lk">'+IC.lock+'Locked</span>';
+const col=n=>'hsl('+([...(n||'')].reduce((a,c)=>a+c.charCodeAt(0),0)*37%360)+',55%,45%)';
+const avh=o=>{const ph=o.ph||AV[o.uid];return '<span class="avw sm"><span class="ri" style="background:'+col(o.un)+';color:#fff;font-weight:800">'+(ph?'<img src="'+E(ph)+'" alt="" style="object-fit:cover">':E((o.un||'U')[0]).toUpperCase())+'</span></span>'}
+function loadAv(){S.feed.forEach(o=>{if(o.uid&&!(o.uid in AV)){AV[o.uid]='';DB.ref('avatars/'+o.uid).once('value').then(x=>{AV[o.uid]=x.val()||'';rr()}).catch(()=>{})}})}
+function navUp(a,ch){const n=$('#nv');if(!n.dataset.b){n.innerHTML=nav('');n.dataset.b=1}n.style.display='';n.querySelectorAll('a').forEach(x=>{const on=x.dataset.h===a;x.classList.toggle('on',on);if(on&&ch){x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')}})}
+function showPop(){const p=S.settings.popup;if(!p||!p.on||!p.text)return;if(POPD)return;POPD=1;
+ const d=document.createElement('div');d.id='pop';d.innerHTML='<div class="pcd"><div class="pi">'+(p.img?'<img src="'+E(p.img)+'" alt="">':'<div class="pf">WELCOME<br>PRIME TOP UP</div>')+'</div><div class="pt">'+E(p.text).replace(/\n/g,'<br>')+'</div>'+(p.btn?(p.link?'<a class="pb" href="'+E(p.link)+'" target="_blank" rel="noopener">'+E(p.btn)+'</a>':'<button class="pb" onclick="document.getElementById(\'pop\').remove()">'+E(p.btn)+'</button>'):'')+'<button class="px" onclick="document.getElementById(\'pop\').remove()">✕ CLOSE</button></div>';document.body.appendChild(d)}
+const nextPin=()=>DB.ref('meta/pin').transaction(n=>(n||0)+1).then(r=>String(r.snapshot.val()).padStart(6,'0'));
+function anim(ch){document.querySelectorAll('[data-w]').forEach(e=>{if(ch)void e.offsetWidth;else e.style.transition='none';e.style.width=e.dataset.w+'%'});
+ document.querySelectorAll('[data-n]').forEach(e=>{const t=+e.dataset.n,f=+e.dataset.f||t;if(!ch)return;const s=performance.now();(function g(n){const k=Math.min(1,(n-s)/1600);e.textContent=Math.round(f+(t-f)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(g)})(s)})}
+function rsz(src,max,cb){const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.8))};im.src=src}
+function pickPhoto(){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>rsz(r.result,256,d=>{DB.ref('users/'+S.me+'/photo').set(d).then(()=>toast('Photo updated')).catch(er);rsz(d,64,t=>{MYAV=t;DB.ref('avatars/'+S.me).set(t).catch(()=>{})})});r.readAsDataURL(f)};i.click()}
+function logout(){A.signOut();go('home')}
+function prodV(pid){const p=S.products.find(x=>x.id===pid);if(!p)return '<div class="w">Not found</div>';sel={p:pid,k:0};
+return '<div class="w"><div class="card"><h2><span class="ri" style="border-radius:10px">'+pim(p)+'</span>'+E(p.name)+'</h2>'+(p.type==='uid'?'<label>Player UID</label><input id="uid" inputmode="numeric" placeholder="Enter Free Fire UID">':'<div class="mut" style="margin-bottom:8px">Code will appear in My Codes after admin confirms.</div>')+
+'<label>Select package</label>'+p.pk.map((k,i)=>'<div class="opt '+(i?'':'on')+'" onclick="pick('+i+')"><span>'+E(k.n)+'</span><span>'+T(k.p)+'</span></div>').join('')+'<button class="btn" onclick="buy()">Buy Now (Wallet)</button></div></div>'}
+function pick(i){sel.k=i;document.querySelectorAll('.opt').forEach((e,j)=>e.classList.toggle('on',i===j))}
+function buy(){const u=me();if(!u){toast('Please login first');return go('login')}
+ const p=S.products.find(x=>x.id===sel.p),k=p.pk[sel.k],uid=p.type==='uid'?$('#uid').value.trim():'';
+ if(p.type==='uid'&&uid.length<5)return toast('Enter a valid UID');
+ if(u.bal<k.p){toast('Not enough balance. Add money first');return go('add')}
+ const oid=DB.ref('feed').push().key,at=Date.now(),up={};
+ up['orders/'+S.me+'/'+oid]={uid:S.me,un:u.name,pid:p.id,pn:p.name,kn:k.n,ks:String(sel.k),p:k.p,game:uid,code:'',st:'P',at};
+ up['feed/'+oid]={uid:S.me,un:u.name,pn:p.name,kn:k.n,p:k.p,st:'P',at,ph:MYAV};
+ DB.ref().update(up).then(()=>{toast('Order placed');go('orders')}).catch(()=>toast('Order failed'))}
+function ordersV(){const l=S.orders.filter(o=>o.uid===S.me).reverse();
+return '<div class="w"><div class="card"><h2>My Orders</h2>'+(l.map(o=>'<div class="li"><div><b>'+E(o.pn)+'</b><div class="mut">'+E(o.kn)+(o.game?' - UID '+E(o.game):'')+'<br>'+D(o.at)+'</div></div><div style="text-align:right"><b>'+T(o.p)+'</b><br><span class="tag '+o.st+'">'+({D:'Done',P:'Pending',C:'Cancel'})[o.st]+'</span></div></div>').join('')||'<div class="mut">No orders yet</div>')+'</div></div>'}
+function codesV(){const l=S.orders.filter(o=>o.uid===S.me&&o.code).reverse();
+return '<div class="w"><div class="card"><h2>My Codes</h2>'+(l.map(o=>'<div class="li"><div><b>'+E(o.kn)+'</b><div class="mut">'+D(o.at)+'</div></div><code style="font-weight:800;user-select:all">'+E(o.code)+'</code></div>').join('')||'<div class="mut">No codes yet</div>')+'</div></div>'}
+function addV(){const s=S.settings,l=S.deps.filter(d=>d.uid===S.me).reverse();
+return '<div class="w"><div class="card"><h2>Add Money</h2><div class="mut" style="margin-bottom:10px">Send money (Send Money) then submit details below.<br>bKash: <b>'+E(s.bkash)+'</b> &nbsp; Nagad: <b>'+E(s.nagad)+'</b></div><label>Method</label><select id="dm"><option>bKash</option><option>Nagad</option></select><label>Amount (৳)</label><input id="da" type="number" min="10"><label>Your sender number</label><input id="ds" type="tel"><label>Transaction ID</label><input id="dt"><button class="btn" onclick="dep()">Submit</button></div>'+
+'<div class="card"><h3>History</h3>'+(l.map(d=>'<div class="li"><div><b>'+T(d.a)+'</b> '+E(d.m)+'<div class="mut">'+E(d.t)+'</div></div><span class="tag '+d.st+'">'+({D:'Approved',P:'Pending',C:'Rejected'})[d.st]+'</span></div>').join('')||'<div class="mut">None</div>')+'</div></div>'}
+function dep(){const a=+$('#da').value,t=$('#dt').value.trim();if(a<10||!t)return toast('Enter amount and TrxID');
+ DB.ref('deposits/'+S.me).push({uid:S.me,un:me().name,a,m:$('#dm').value,s:$('#ds').value,t,st:'P',at:Date.now()}).then(()=>toast('Submitted, waiting for approval')).catch(er)}
+function accV(){const u=me(),sp=spend(u.id),rs=ranks();let i=0;rs.forEach((r,j)=>{if(sp>=r.min)i=j});const c=rs[i],n=rs[i+1];
+const pct=n?Math.min(100,Math.round((sp-c.min)/(n.min-c.min)*100)):100;
+const wk=S.orders.filter(o=>o.uid===u.id&&o.st!=='C'&&Date.now()-o.at<6048e5).reduce((a,o)=>a+o.p,0);
+return '<div class="w"><div class="card" style="text-align:center"><div class="avw big" style="cursor:pointer" onclick="pickPhoto()"><i class="orb"></i><div class="av" style="width:84px;height:84px;font-size:34px">'+(u.photo?'<img src="'+E(u.photo)+'" alt="">':E(u.name[0]||'U').toUpperCase())+'</div></div><div><button class="btn s g" style="margin-top:10px" onclick="pickPhoto()">Change photo</button></div><h2 style="margin-top:10px">'+E(u.name)+' <span class="tag" style="display:inline-flex;align-items:center;gap:4px">Verified '+VB+'</span></h2><div class="mut" style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap"><span>🛡 Support PIN: '+u.pin+'</span><span style="display:inline-flex;align-items:center;gap:4px">★ Verified Account '+VB+'</span></div></div>'+
+'<div class="rk">'+(c.img?'<img src="'+c.img+'" alt="" style="width:96px;height:96px;object-fit:contain">':'')+'<div class="mut" style="color:#dfe6f2">CURRENT RANK · Level '+(i+1)+'</div><h1 style="margin:6px 0">'+E(c.n)+'</h1><div class="bar"><div data-w="'+pct+'" style="width:0"></div></div>'+(n?'Need only <b data-f="'+(n.min-c.min)+'" data-n="'+(n.min-sp)+'">'+(n.min-sp)+'</b> Tk to unlock '+E(n.n):'Top rank unlocked!')+'</div>'+
+'<div class="card"><h3>Wallet Balance</h3><h1 style="margin:4px 0">Tk '+u.bal+'</h1><button class="btn" onclick="go(\'add\')">Add Money</button></div>'+
+'<div class="st"><div class="card"><span class="mut">ORDERS</span><b>'+S.orders.filter(o=>o.uid===u.id).length+'</b></div><div class="card"><span class="mut">TOTAL SPEND</span><b>'+sp+' Tk</b></div><div class="card"><span class="mut">WEEKLY SPEND</span><b>'+wk+' Tk</b></div><div class="card"><span class="mut">RANK</span><b>'+E(c.n)+'</b></div></div>'+
+'<div class="card"><h3>Rank Journey ('+(i+1)+'/'+rs.length+')</h3>'+rs.map((r,j)=>'<div class="li rr" style="--i:'+j+'"><div style="display:flex;align-items:center"><span class="ri">'+(r.img?'<img src="'+r.img+'" alt="">':'🏅')+'</span><div><b>'+E(r.n)+'</b><div class="mut">'+r.min+'+ Tk</div></div></div>'+gl(j,i)+'</div>').join('')+'</div>'+
+'<div class="card"><h3>User Information</h3><div class="li"><span class="mut">NAME</span><b>'+E(u.name)+'</b></div><div class="li"><span class="mut">PHONE</span><b>'+E(u.phone)+'</b></div><div class="li"><span class="mut">EMAIL</span><b>'+E(u.email)+'</b></div><div class="li"><span class="mut">USER ID</span><b>'+u.pin+'</b></div></div><button class="btn g" onclick="logout()">Logout</button></div>'}
+/* ---------- ADMIN ---------- */
+function adminView(){
+ if(!ADM)return '<div class="w" style="max-width:380px;margin:60px auto"><div class="card"><h2>Admin Login</h2><label>Password</label><input id="ap" type="password"><button class="btn" onclick="alog()">Login</button><p class="mut"><a href="#home">← Back to app</a></p></div></div>';
+ const tb=[['dash','Dashboard'],['ord','Orders'],['dep','Deposits'],['prod','Products'],['usr','Users'],['set','Settings']];
+ return '<header><div class="logo">◆ PRIME <b>ADMIN</b></div><div><a class="btn s g" href="#home">App</a> <button class="btn s d" onclick="ADM=false;R()">Logout</button></div></header><div class="tabs">'+tb.map(t=>'<button class="btn s '+(tab===t[0]?'':'g')+'" onclick="tab=\''+t[0]+'\';R()">'+t[1]+'</button>').join('')+'</div><div class="w">'+({dash:aDash,ord:aOrd,dep:aDep,prod:aProd,usr:aUsr,set:aSet})[tab]()+'</div>'}
+function alog(){if($('#ap').value===S.settings.apw){ADM=true;R()}else toast('Wrong password')}
+function aDash(){const rev=S.orders.filter(o=>o.st!=='C').reduce((a,o)=>a+o.p,0),pd=S.orders.filter(o=>o.st==='P').length,pdd=S.deps.filter(o=>o.st==='P').length;
+return '<div class="st"><div class="card"><span class="mut">USERS</span><b>'+S.users.length+'</b></div><div class="card"><span class="mut">ORDERS</span><b>'+S.orders.length+'</b></div><div class="card"><span class="mut">REVENUE</span><b>'+T(rev)+'</b></div><div class="card"><span class="mut">PENDING ORDERS</span><b>'+pd+'</b></div><div class="card"><span class="mut">PENDING DEPOSITS</span><b>'+pdd+'</b></div><div class="card"><span class="mut">WALLET TOTAL</span><b>'+T(S.users.reduce((a,u)=>a+u.bal,0))+'</b></div></div>'}
+function aOrd(){return '<div class="card sc"><table><tr><th>User</th><th>Item</th><th>UID</th><th>৳</th><th>Status</th><th></th></tr>'+S.orders.slice().reverse().map(o=>'<tr><td>'+E(o.un)+'<div class="mut">'+D(o.at)+'</div></td><td>'+E(o.pn+' / '+o.kn)+'</td><td>'+E(o.game||o.code)+'</td><td>'+o.p+'</td><td><span class="tag '+o.st+'">'+o.st+'</span></td><td>'+(o.st==='P'?'<button class="btn s" onclick="os(\''+o.id+'\',\'D\')">Done</button> <button class="btn s d" onclick="os(\''+o.id+'\',\'C\')">Cancel</button>':'')+'</td></tr>').join('')+'</table></div>'}
+function os(i,s){const o=S.orders.find(x=>x.id===i);o.st=s;if(s==='C'){const u=S.users.find(x=>x.id===o.uid);if(u)u.bal+=o.p}save();R()}
+function aDep(){return '<div class="card sc"><table><tr><th>User</th><th>Amount</th><th>Method / TrxID</th><th>Status</th><th></th></tr>'+S.deps.slice().reverse().map(d=>'<tr><td>'+E(d.un)+'<div class="mut">'+D(d.at)+'</div></td><td>'+T(d.a)+'</td><td>'+E(d.m+' '+d.s)+'<br>'+E(d.t)+'</td><td><span class="tag '+d.st+'">'+d.st+'</span></td><td>'+(d.st==='P'?'<button class="btn s" onclick="ds(\''+d.id+'\',\'D\')">Approve</button> <button class="btn s d" onclick="ds(\''+d.id+'\',\'C\')">Reject</button>':'')+'</td></tr>').join('')+'</table></div>'}
+function ds(i,s){const d=S.deps.find(x=>x.id===i);d.st=s;if(s==='D'){const u=S.users.find(x=>x.id===d.uid);if(u)u.bal+=d.a}save();R()}
+function aProd(){return '<button class="btn s" onclick="pf()">+ Add product</button><div class="card" style="margin-top:12px">'+S.products.map(p=>'<div class="li"><div><b>'+p.emo+' '+E(p.name)+'</b> '+(p.on?'':'<span class="tag C">Hidden</span>')+'<div class="mut">'+p.type+' · '+p.pk.length+' packages'+(p.type==='code'?' · stock '+p.codes.length:'')+'</div></div><div><button class="btn s g" onclick="pf(\''+p.id+'\')">Edit</button> <button class="btn s d" onclick="pdl(\''+p.id+'\')">Del</button></div></div>').join('')+'</div>'}
+function pf(i){const p=S.products.find(x=>x.id===i)||{name:'',emo:'🎮',type:'uid',on:1,pk:[],codes:[]};
+M('<h2>'+(i?'Edit':'New')+' product</h2><label>Name</label><input id="pn" value="'+E(p.name)+'"><label>Emoji icon</label><input id="pe" value="'+E(p.emo)+'"><label>Type</label><select id="pt"><option value="uid"'+(p.type==='uid'?' selected':'')+'>UID top-up (manual/admin done)</option><option value="code"'+(p.type==='code'?' selected':'')+'>Voucher code (auto delivery)</option></select><label>Packages (name|price per line)</label><textarea id="pk">'+E(p.pk.map(k=>k.n+'|'+k.p).join('\n'))+'</textarea><label>Voucher codes (one per line)</label><textarea id="pc">'+E(p.codes.join('\n'))+'</textarea><label>Visible</label><select id="po"><option value="1"'+(p.on?' selected':'')+'>Yes</option><option value="0"'+(p.on?'':' selected')+'>No</option></select><button class="btn" onclick="ps(\''+(i||'')+'\')">Save</button>')}
+function ps(i){const o={name:$('#pn').value.trim(),emo:$('#pe').value||'🎮',type:$('#pt').value,on:+$('#po').value,pk:$('#pk').value.split('\n').map(l=>{const[n,p]=l.split('|');return{n:(n||'').trim(),p:+p||0}}).filter(k=>k.n),codes:$('#pc').value.split('\n').map(x=>x.trim()).filter(Boolean)};
+ if(!o.name||!o.pk.length)return toast('Name and packages required');
+ if(i)Object.assign(S.products.find(x=>x.id===i),o);else S.products.push({id:'p'+id(),...o});save();X();R()}
+function pdl(i){if(confirm('Delete product?')){S.products=S.products.filter(p=>p.id!==i);save();R()}}
+function aUsr(){return '<div class="card sc"><table><tr><th>User</th><th>PIN</th><th>Balance</th><th>Spend</th><th></th></tr>'+S.users.map(u=>'<tr><td><b>'+E(u.name)+'</b><div class="mut">'+E(u.email)+'<br>'+E(u.phone)+'</div></td><td>'+u.pin+'</td><td>'+T(u.bal)+'</td><td>'+T(spend(u.id))+'</td><td><button class="btn s" onclick="ub(\''+u.id+'\')">± Balance</button> <button class="btn s '+(u.ban?'':'d')+'" onclick="uban(\''+u.id+'\')">'+(u.ban?'Unblock':'Block')+'</button></td></tr>').join('')+'</table></div>'}
+function ub(i){M('<h2>Adjust balance</h2><label>Amount (use minus to deduct)</label><input id="ba" type="number"><button class="btn" onclick="ubs(\''+i+'\')">Apply</button>')}
+function ubs(i){const a=+$('#ba').value;if(!a)return;S.users.find(u=>u.id===i).bal+=a;save();X();R()}
+function uban(i){const u=S.users.find(x=>x.id===i);u.ban=u.ban?0:1;if(u.ban&&S.me===i)S.me=null;save();R()}
+function aSet(){const s=S.settings,f=(k,l,t)=>'<label>'+l+'</label>'+(t?'<textarea id="s_'+k+'">'+E(s[k])+'</textarea>':'<input id="s_'+k+'" value="'+E(s[k])+'">');
+return '<div class="card">'+f('notice','Notice (scrolling text)')+f('banner','Home banner text',1)+f('tg','Support Telegram link')+f('grp','Group link')+f('bkash','bKash number')+f('nagad','Nagad number')+f('ranks','Ranks (Name|minimum spend per line)',1)+f('apw','Admin password')+'<button class="btn" onclick="ss()">Save settings</button></div>'}
+function ss(){['notice','banner','tg','grp','bkash','nagad','ranks','apw'].forEach(k=>S.settings[k]=$('#s_'+k).value);save();toast('Saved')}
+const CFG={apiKey:"AIzaSyBDSEjC-ZYQZ9PpthKycQQtV28MIAdV4MY",authDomain:"primezone1.firebaseapp.com",databaseURL:"https://primezone1-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"primezone1",storageBucket:"primezone1.firebasestorage.app",messagingSenderId:"1028386003419",appId:"1:1028386003419:web:8259e4d9cb1f1b836eeffe"};
+firebase.initializeApp(CFG);const A=firebase.auth(),DB=firebase.database();
+const er=e=>toast('Error: '+(e.code||e.message));
+const lst=v=>Object.entries(v||{}).map(([k,o])=>({...o,id:k}));
+const DRK=S.settings.rk.slice();delete S.settings.apw;delete S.settings.ranks;
+const rr=()=>{const f=document.activeElement;if(f&&/INPUT|SELECT|TEXTAREA/.test(f.tagName))return;R()};
+const DEFPOP={on:1,img:'',text:'Prime Top Up-এ স্বাগতম! সঠিক প্লেয়ার আইডি দিয়ে অর্ডার করুন।',btn:'',link:''};const setS=v=>{S.settings=Object.assign({notice:'',banner:'PRIME TOP UP',tg:'https://t.me/',grp:'https://t.me/',bkash:'',nagad:'',ver:0,force:'no',vmsg:'',vlink:''},v,{slides:v.slides||[],popup:v.popup||DEFPOP,rk:v.rk&&v.rk.length?v.rk:DRK})};
+const setP=v=>{S.products=Object.entries(v||{}).map(([k,p])=>({...p,id:k,pk:p.pk||[]})).sort((a,b)=>(a.o||0)-(b.o||0))};
+let READY=0,offs=[];const got={s:0,p:0,a:0};S.feed=[];S.adj=[];S.prof=null;S.orders=[];S.deps=[];
+const T0=Date.now();let WAIT=0;const up=()=>{if(!READY){if(got.s&&got.p&&got.a&&!WAIT){WAIT=1;setTimeout(()=>{READY=1;R()},Math.max(0,1600-(Date.now()-T0)))}return}rr()};
+function calc(){const u=S.prof;S.users=u?[{...u,id:S.me,bal:S.deps.filter(d=>d.st==='D').reduce((a,d)=>a+d.a,0)+S.adj.reduce((a,x)=>a+x.a,0)-S.orders.filter(o=>o.st!=='C').reduce((a,o)=>a+o.p,0)}]:[]}
+DB.ref('settings').on('value',s=>{setS(s.val()||{});got.s=1;up()},()=>{got.s=1;up()});
+DB.ref('products').on('value',s=>{setP(s.val());got.p=1;up()},()=>{got.p=1;up()});
+DB.ref('feed').orderByChild('at').limitToLast(5).on('value',s=>{const a=[];s.forEach(c=>{a.push(c.val())});S.feed=a.reverse();loadAv();up()},()=>{});
+A.onAuthStateChanged(u=>{offs.forEach(f=>f());offs=[];RECV='';HAD='';S.me=u?u.uid:null;S.prof=null;S.orders=[];S.deps=[];S.adj=[];
+ if(!u){got.a=1;calc();up();return}
+ got.a=0;const on=(p,f)=>{const r=DB.ref(p),h=r.on('value',s=>{f(s.val());calc();up()},er);offs.push(()=>r.off('value',h))};
+ on('orders/'+u.uid,v=>{S.orders=lst(v)});on('deposits/'+u.uid,v=>{S.deps=lst(v)});on('adj/'+u.uid,v=>{S.adj=lst(v)});
+ on('users/'+u.uid,v=>{S.prof=v;got.a=1;if(v)HAD=u.uid;else if(HAD===u.uid){HAD='';A.signOut();toast('Your account was removed by admin')}else if(!CREATING&&RECV!==u.uid){RECV=u.uid;recover(u)}if(v&&v.photo&&SYN!==u.uid){SYN=u.uid;const w=t=>{MYAV=t;DB.ref('avatars/'+u.uid).set(t).catch(()=>{})};v.photo.startsWith('data:')?rsz(v.photo,64,w):w(v.photo)}if(v&&v.ban){A.signOut();toast('Your account is banned. Contact support.')}})});
+function pwEye(){document.querySelectorAll('input[type=password]:not([data-e])').forEach(i=>{i.dataset.e=1;const w=document.createElement('div');w.style.position='relative';i.parentNode.insertBefore(w,i);w.appendChild(i);i.style.paddingRight='64px';const b=document.createElement('span');b.textContent='Show';b.style.cssText='position:absolute;right:14px;top:50%;margin-top:-3px;transform:translateY(-50%);color:var(--red);font-weight:700;font-size:13px;cursor:pointer;user-select:none';b.onclick=()=>{const s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Hide':'Show'};w.appendChild(b)})}
+new MutationObserver(pwEye).observe(document.body,{childList:true,subtree:true});
+R();
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){})})}</script>
+</body></html>
