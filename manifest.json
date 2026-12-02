@@ -1,8 +1,9 @@
 {
+  "id": "./",
   "name": "Prime Top Up",
   "short_name": "Prime Top Up",
   "description": "Free Fire diamond top-up app",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
