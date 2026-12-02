@@ -2,13 +2,6 @@
 <html lang="bn"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prime Top Up</title>
-<meta name="theme-color" content="#000000">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Prime Top Up">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--tx:#141a2b;--mut:#6b7488;--bd:#e3e7f0;--red:#e60000;--soft:#ffecec;--ok:#12803c;--okb:#e2f6e9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1320;--card:#1a2033;--tx:#eef1fa;--mut:#9aa3ba;--bd:#2b3350;--soft:#3a1a22;--okb:#12301f;--ok:#4cd98a}}
@@ -71,6 +64,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 6px;b
 .pcd .px{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);background:var(--red);color:#fff;border:0;border-radius:30px;padding:13px 32px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 6px 16px #e6000066;white-space:nowrap}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}#app{position:fixed;top:env(safe-area-inset-top,0px);bottom:0;left:0;right:0;width:100%;max-width:520px;margin:0 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}header{top:0}
 nav.b{transform:translateZ(0);will-change:transform}
+.pm{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:18px 8px;text-align:center;font-weight:900;font-size:21px;cursor:pointer;box-shadow:0 2px 8px #0000000f}.spn{display:inline-block;width:14px;height:14px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:6px}
 </style></head><body>
 <div id="app"></div><nav class="b" id="nv" style="display:none"></nav><div id="mo"></div><div id="ts"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -119,12 +113,12 @@ function R(){if(!READY){$('#nv').style.display='none';$('#app').innerHTML='<div 
  const h=location.hash.slice(1)||'home',[a,b]=h.split('-');document.body.classList.toggle('adm',a==='admin');
  const A=$('#app');
  const u=me();
- if(['orders','codes','add','account'].includes(a)&&!u){go('login');return}
+ if(['orders','codes','add','account','pay'].includes(a)&&!u){go('login');return}
  let v='';
  if(a==='login')v=loginV();else if(a==='register')v=regV();else if(a==='p')v=prodV(b);
- else if(a==='orders')v=ordersV();else if(a==='codes')v=codesV();else if(a==='add')v=addV();else if(a==='account')v=accV();else v=homeV();
+ else if(a==='orders')v=ordersV();else if(a==='codes')v=codesV();else if(a==='add')v=addV();else if(a==='pay')v=payV(b);else if(a==='account')v=accV();else v=homeV();
  const need=+S.settings.ver>APPV;if(need&&/^y/i.test(String(S.settings.force))){A.className='';$('#nv').style.display='none';A.innerHTML=updV();return}const ch=a!==LASTR;A.className=ch?'go':'';LASTR=a;A.innerHTML=hdr()+(need?updBar():'')+'<div class="pg">'+v+'</div>'+'<a class="fab" href="'+E(S.settings.tg)+'" target="_blank" rel="noopener">🎧</a>';
- navUp(a,ch);if(a==='home'&&!POPD)setTimeout(showPop,350);if(ch)$('#app').scrollTop=0;clearInterval(SL);const sl=$('#sl');if(sl&&sl.children.length>1)SL=setInterval(()=>{const x=$('#sl');if(!x)return clearInterval(SL);x.scrollTo({left:(Math.round(x.scrollLeft/x.clientWidth)+1)%x.children.length*x.clientWidth,behavior:'smooth'})},3500);pwEye();anim(ch)}
+ navUp(a==='pay'?'add':a,ch);if(a==='home'&&!POPD)setTimeout(showPop,350);if(ch)$('#app').scrollTop=0;clearInterval(SL);const sl=$('#sl');if(sl&&sl.children.length>1)SL=setInterval(()=>{const x=$('#sl');if(!x)return clearInterval(SL);x.scrollTo({left:(Math.round(x.scrollLeft/x.clientWidth)+1)%x.children.length*x.clientWidth,behavior:'smooth'})},3500);pwEye();anim(ch)}
 function hdr(){const u=me();return '<header><div class="logo" onclick="go(\'home\')">◆ PRIME <b>TOP UP</b></div><div style="display:flex;align-items:center">'+
 (u?'<button class="pill" onclick="go(\'add\')">'+T(u.bal)+'</button><span class="avw" onclick="go(\'account\')"><i class="orb"></i><span class="av">'+(u.photo?'<img src="'+E(u.photo)+'" alt="">':E(u.name[0]||'U').toUpperCase())+'</span></span>':'<button class="pill" onclick="go(\'login\')">Login</button>')+'</div></header>'}
 function nav(a){const l=(h,i,t,c)=>'<a href="#'+h+'" data-h="'+h+'" class="'+(a===h?'on ':'')+(c||'')+'"><span>'+i+'</span>'+t+'</a>';
@@ -188,11 +182,29 @@ function ordersV(){const l=S.orders.filter(o=>o.uid===S.me).reverse();
 return '<div class="w"><div class="card"><h2>My Orders</h2>'+(l.map(o=>'<div class="li"><div><b>'+E(o.pn)+'</b><div class="mut">'+E(o.kn)+(o.game?' - UID '+E(o.game):'')+'<br>'+D(o.at)+'</div></div><div style="text-align:right"><b>'+T(o.p)+'</b><br><span class="tag '+o.st+'">'+({D:'Done',P:'Pending',C:'Cancel'})[o.st]+'</span></div></div>').join('')||'<div class="mut">No orders yet</div>')+'</div></div>'}
 function codesV(){const l=S.orders.filter(o=>o.uid===S.me&&o.code).reverse();
 return '<div class="w"><div class="card"><h2>My Codes</h2>'+(l.map(o=>'<div class="li"><div><b>'+E(o.kn)+'</b><div class="mut">'+D(o.at)+'</div></div><code style="font-weight:800;user-select:all">'+E(o.code)+'</code></div>').join('')||'<div class="mut">No codes yet</div>')+'</div></div>'}
-function addV(){const s=S.settings,l=S.deps.filter(d=>d.uid===S.me).reverse();
-return '<div class="w"><div class="card"><h2>Add Money</h2><div class="mut" style="margin-bottom:10px">Send money (Send Money) then submit details below.<br>bKash: <b>'+E(s.bkash)+'</b> &nbsp; Nagad: <b>'+E(s.nagad)+'</b></div><label>Method</label><select id="dm"><option>bKash</option><option>Nagad</option></select><label>Amount (৳)</label><input id="da" type="number" min="10"><label>Your sender number</label><input id="ds" type="tel"><label>Transaction ID</label><input id="dt"><button class="btn" onclick="dep()">Submit</button></div>'+
-'<div class="card"><h3>History</h3>'+(l.map(d=>'<div class="li"><div><b>'+T(d.a)+'</b> '+E(d.m)+'<div class="mut">'+E(d.t)+'</div></div><span class="tag '+d.st+'">'+({D:'Approved',P:'Pending',C:'Rejected'})[d.st]+'</span></div>').join('')||'<div class="mut">None</div>')+'</div></div>'}
-function dep(){const a=+$('#da').value,t=$('#dt').value.trim();if(a<10||!t)return toast('Enter amount and TrxID');
- DB.ref('deposits/'+S.me).push({uid:S.me,un:me().name,a,m:$('#dm').value,s:$('#ds').value,t,st:'P',at:Date.now()}).then(()=>toast('Submitted, waiting for approval')).catch(er)}
+let AMT=0;const NM={bk:{n:'bKash',c:'#e2136e',k:'bkash',min:'minBkash',dial:'*247#',app:'bKash'},ng:{n:'Nagad',c:'#d71920',k:'nagad',min:'minNagad',dial:'*167#',app:'NAGAD'}};
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+function cpy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied')).catch(()=>toast(t))}
+function addV(){const s=S.settings,mb=+s.minBkash||100,mn=+s.minNagad||10,gid=((s.guide||'').match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/)||[])[1],l=S.deps.slice().reverse();
+ const notes=['বিকাশে সর্বনিম্ন '+bn(mb)+' টাকা এড মানি করতে পারবেন','নগদে সর্বনিম্ন '+bn(mn)+' টাকা এড মানি করতে পারবেন','টাকা পাঠানোর পর ট্রানজেকশন আইডি দিয়ে ভেরিফাই করুন, আমাদের টিম যাচাই করে ব্যালেন্সে যোগ করবে'].concat((s.addNote||'').split('\n').filter(x=>x.trim()));
+ const bd=(i,t,u)=>'<div class="card" style="text-align:center;margin:0;padding:12px 6px"><div style="font-size:20px">'+i+'</div><b>'+t+'</b><div class="mut" style="font-size:11px">'+u+'</div></div>';
+ return '<div class="w"><div class="ban"><span class="tag" style="background:#ffffff30;color:#fff">⚡ FAST &amp; SECURE</span><div style="margin-top:12px">Add Money to<br><span style="color:#ffb27a">Prime Top Up</span></div><div style="font-size:13px;font-weight:500;margin-top:8px;opacity:.9">Fast, protected wallet recharge for uninterrupted top-ups.</div></div>'+
+ '<div class="card"><h2>Enter Amount</h2><div class="mut" style="margin-bottom:12px">Type the amount you want to add.</div><label>AMOUNT</label><input id="am" type="number" inputmode="numeric" placeholder="৳  Enter amount" value="'+(AMT||'')+'"><div style="color:var(--ok);font-size:13px;margin-bottom:12px">✔ Amount will be added to your Prime Top Up wallet</div><button class="btn" id="ab" onclick="addGo()">Add Money Securely →</button><div class="mut" id="ar" style="text-align:center;margin-top:8px"></div></div>'+
+ '<div class="card" style="border-color:#f5a623"><h3 style="color:#d97800">⚠ Attention</h3><div class="mut" style="margin-bottom:6px">Please read this important note carefully</div>'+notes.map(t=>'<div class="li" style="font-size:14px;align-items:flex-start;justify-content:flex-start;gap:10px"><span style="color:var(--red)">●</span><span>'+E(t)+'</span></div>').join('')+'</div>'+
+ '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px">'+bd('⚡','Quick','Fast review')+bd('🔒','Secure','Protected payment')+bd('🎧','Support','Help when needed')+'</div>'+
+ '<div class="card" style="background:var(--okb)"><b style="color:var(--ok)">100% Safe &amp; Secure</b><div class="mut">Every payment is checked by our team before the balance is added.</div></div>'+
+ (gid?'<div class="card"><h2>How to add money</h2><div class="mut" style="margin-bottom:10px">Watch the short guide before completing your payment.</div><div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube.com/embed/'+gid+'" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px" allowfullscreen loading="lazy"></iframe></div></div>':'')+
+ '<div class="card"><h3>History</h3>'+(l.map(d=>'<div class="li"><div><b>'+T(d.a)+'</b> '+E(d.m)+'<div class="mut">'+E(d.t)+'</div></div><span class="tag '+d.st+'">'+({D:'Approved',P:'Pending',C:'Rejected'})[d.st]+'</span></div>').join('')||'<div class="mut">None</div>')+'</div></div>'}
+function addGo(){const a=Math.floor(+$('#am').value);if(!a||a<10)return toast('সর্বনিম্ন ১০ টাকা দিন');AMT=a;const b=$('#ab');b.disabled=true;b.innerHTML='<span class="spn"></span>Processing...';$('#ar').innerHTML='<span style="color:var(--red)">●</span> Redirecting to secure payment...';setTimeout(()=>go('pay'),1100)}
+function payV(b){if(!AMT){setTimeout(()=>go('add'));return ''}
+ const m=NM[b],s=S.settings,top='<div class="w"><div class="card" style="display:flex;align-items:center;gap:12px"><span class="ri" style="background:var(--okb);color:var(--ok);font-size:22px;margin:0">✔</span><b style="font-size:18px;color:var(--mut)">Payment</b></div><div class="card" style="font-weight:800;font-size:20px">৳ '+AMT+'</div>';
+ if(!m)return top+'<div class="card"><div style="background:#1e4fc4;color:#fff;text-align:center;padding:10px;border-radius:8px;font-weight:700;margin-bottom:14px">মোবাইল ব্যাংকিং</div><div class="row">'+['bk','ng'].map(k=>'<div class="pm" style="color:'+NM[k].c+'" onclick="go(\'pay-'+k+'\')">'+NM[k].n+'</div>').join('')+'</div></div><button class="btn g" onclick="go(\'add\')">← Change amount</button></div>';
+ const min=+s[m.min]||(b==='bk'?100:10),num=s[m.k]||'';
+ if(AMT<min){setTimeout(()=>{toast(m.n+'-এ সর্বনিম্ন '+bn(min)+' টাকা');go('pay')});return ''}
+ return top+'<div class="card" style="background:'+m.c+';color:#fff;border:0"><div style="text-align:center;font-weight:800;margin-bottom:10px">'+m.n+' · ট্রানজেকশন আইডি দিন</div><input id="tx" placeholder="ট্রানজেকশন আইডি দিন" style="color:#222;background:#fff;margin-bottom:6px"><input id="sn" type="tel" placeholder="যে নম্বর থেকে পাঠিয়েছেন (ঐচ্ছিক)" style="color:#222;background:#fff"><ul style="padding-left:18px;line-height:1.9;font-size:14px;margin:6px 0 0"><li>'+m.dial+' ডায়াল করে আপনার '+m.app+' মোবাইল মেনুতে যান অথবা '+m.app+' অ্যাপে যান।</li><li>Send Money -এ ক্লিক করুন।</li><li>এই নম্বরে টাকা পাঠান: <b style="color:#ffe27a">'+E(num)+'</b> <button class="btn s" style="background:#0006;padding:3px 10px" onclick="cpy(\''+E(num)+'\')">কপি</button></li><li>টাকার পরিমাণ: <b style="color:#ffe27a">'+AMT+'</b></li><li>নিশ্চিত করে এখন আপনার '+m.app+' মোবাইল মেনু PIN লিখুন।</li><li>টাকা পাঠান এবং ট্রানজ্যাকশন আইডি কপি করুন।</li><li>ট্রানজ্যাকশন আইডি লিখে ভেরিফাই চাপুন।</li></ul></div><button class="btn" style="background:#8a0020" onclick="dep(\''+b+'\')">ভেরিফাই</button><button class="btn g" style="margin-top:10px" onclick="go(\'pay\')">← অন্য মেথড</button></div>'}
+function dep(b){const m=NM[b],t=$('#tx').value.trim().toUpperCase();if(!/^[A-Z0-9]{6,24}$/.test(t))return toast('সঠিক ট্রানজেকশন আইডি দিন (অক্ষর ও সংখ্যা)');
+ const id=DB.ref('deposits/'+S.me).push().key,u={};u['deposits/'+S.me+'/'+id]={uid:S.me,un:me().name,a:AMT,m:m.n,s:$('#sn').value.trim(),t,st:'P',at:Date.now()};u['trx/'+t]=S.me;
+ DB.ref().update(u).then(()=>{AMT=0;go('add');toast('জমা হয়েছে। যাচাই শেষে ব্যালেন্সে যোগ হবে')}).catch(()=>toast('এই ট্রানজেকশন আইডি আগে ব্যবহার করা হয়েছে'))}
 function accV(){const u=me(),sp=spend(u.id),rs=ranks();let i=0;rs.forEach((r,j)=>{if(sp>=r.min)i=j});const c=rs[i],n=rs[i+1];
 const pct=n?Math.min(100,Math.round((sp-c.min)/(n.min-c.min)*100)):100;
 const wk=S.orders.filter(o=>o.uid===u.id&&o.st!=='C'&&Date.now()-o.at<6048e5).reduce((a,o)=>a+o.p,0);
@@ -234,7 +246,7 @@ const er=e=>toast('Error: '+(e.code||e.message));
 const lst=v=>Object.entries(v||{}).map(([k,o])=>({...o,id:k}));
 const DRK=S.settings.rk.slice();delete S.settings.apw;delete S.settings.ranks;
 const rr=()=>{const f=document.activeElement;if(f&&/INPUT|SELECT|TEXTAREA/.test(f.tagName))return;R()};
-const DEFPOP={on:1,img:'',text:'Prime Top Up-এ স্বাগতম! সঠিক প্লেয়ার আইডি দিয়ে অর্ডার করুন।',btn:'',link:''};const setS=v=>{S.settings=Object.assign({notice:'',banner:'PRIME TOP UP',tg:'https://t.me/',grp:'https://t.me/',bkash:'',nagad:'',ver:0,force:'no',vmsg:'',vlink:''},v,{slides:v.slides||[],popup:v.popup||DEFPOP,rk:v.rk&&v.rk.length?v.rk:DRK})};
+const DEFPOP={on:1,img:'',text:'Prime Top Up-এ স্বাগতম! সঠিক প্লেয়ার আইডি দিয়ে অর্ডার করুন।',btn:'',link:''};const setS=v=>{S.settings=Object.assign({notice:'',banner:'PRIME TOP UP',tg:'https://t.me/',grp:'https://t.me/',bkash:'',nagad:'',ver:0,force:'no',vmsg:'',vlink:'',minBkash:100,minNagad:10,guide:'',addNote:''},v,{slides:v.slides||[],popup:v.popup||DEFPOP,rk:v.rk&&v.rk.length?v.rk:DRK})};
 const setP=v=>{S.products=Object.entries(v||{}).map(([k,p])=>({...p,id:k,pk:p.pk||[]})).sort((a,b)=>(a.o||0)-(b.o||0))};
 let READY=0,offs=[];const got={s:0,p:0,a:0};S.feed=[];S.adj=[];S.prof=null;S.orders=[];S.deps=[];
 const T0=Date.now();let WAIT=0;const up=()=>{if(!READY){if(got.s&&got.p&&got.a&&!WAIT){WAIT=1;setTimeout(()=>{READY=1;R()},Math.max(0,1600-(Date.now()-T0)))}return}rr()};
@@ -250,5 +262,4 @@ A.onAuthStateChanged(u=>{offs.forEach(f=>f());offs=[];RECV='';HAD='';S.me=u?u.ui
 function pwEye(){document.querySelectorAll('input[type=password]:not([data-e])').forEach(i=>{i.dataset.e=1;const w=document.createElement('div');w.style.position='relative';i.parentNode.insertBefore(w,i);w.appendChild(i);i.style.paddingRight='64px';const b=document.createElement('span');b.textContent='Show';b.style.cssText='position:absolute;right:14px;top:50%;margin-top:-3px;transform:translateY(-50%);color:var(--red);font-weight:700;font-size:13px;cursor:pointer;user-select:none';b.onclick=()=>{const s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Hide':'Show'};w.appendChild(b)})}
 new MutationObserver(pwEye).observe(document.body,{childList:true,subtree:true});
 R();
-</script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){})})}</script>
-</body></html>
+</script></body></html>
