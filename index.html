@@ -151,12 +151,14 @@ function fpw(){A.sendPasswordResetEmail(RE).then(()=>{X();toast('Reset link sent
 function upd(){const l=S.settings.vlink;location.href=l?l:location.pathname+'?v='+Date.now()}
 const updM=()=>E(S.settings.vmsg||'A new version is available. Please update.');
 const updV=()=>'<div class="splash"><div class="g">🚀</div><div class="w1">Update required</div><div style="max-width:300px;opacity:.95">'+updM()+'</div><button class="pill" style="background:#fff;color:#e60000;margin-top:18px;font-size:16px" onclick="upd()">Update now</button></div>';
-const updBar=()=>'<div class="note" style="margin:10px 14px 0;cursor:pointer" onclick="upd()"><span>'+updM()+' - tap to update</span></div>';const AV={};
+const updBar=()=>'<div class="note" style="margin:10px 14px 0;cursor:pointer" onclick="upd()"><span>'+updM()+' - tap to update</span></div>';const AV={},AVL={};
 const IC={lock:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9zm-8-2a3 3 0 0 1 6 0v2H9z"/></svg>',star:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg>',ok:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>'};
 const gl=(j,i)=>j<i?'<span class="gl un">'+IC.ok+'Unlocked</span>':j===i?'<span class="gl cur">'+IC.star+'Current</span>':'<span class="gl lk">'+IC.lock+'Locked</span>';
 const col=n=>'hsl('+([...(n||'')].reduce((a,c)=>a+c.charCodeAt(0),0)*37%360)+',55%,45%)';
-const avh=o=>{const ph=o.ph||AV[o.uid];return '<span class="avw sm"><span class="ri" style="background:'+col(o.un)+';color:#fff;font-weight:800">'+(ph?'<img src="'+E(ph)+'" alt="" style="object-fit:cover">':E((o.un||'U')[0]).toUpperCase())+'</span></span>'}
-function loadAv(){S.feed.forEach(o=>{if(o.uid&&!(o.uid in AV)){AV[o.uid]='';DB.ref('avatars/'+o.uid).once('value').then(x=>{AV[o.uid]=x.val()||'';rr()}).catch(()=>{})}})}
+const avh=o=>{const ph=AV[o.uid]||o.ph;return '<span class="avw sm"><span class="ri" style="background:'+col(o.un)+';color:#fff;font-weight:800">'+(ph?'<img src="'+E(ph)+'" alt="" style="object-fit:cover">':E((o.un||'U')[0]).toUpperCase())+'</span></span>'}
+function loadAv(){const ids=new Set(S.feed.map(o=>o.uid).filter(Boolean));
+ Object.keys(AVL).forEach(u=>{if(!ids.has(u)){AVL[u]();delete AVL[u]}});
+ ids.forEach(u=>{if(AVL[u])return;const r=DB.ref('avatars/'+u),h=r.on('value',x=>{AV[u]=x.val()||'';rr()},()=>{});AVL[u]=()=>r.off('value',h)})}
 function navUp(a,ch){const n=$('#nv');if(!n.dataset.b){n.innerHTML=nav('');n.dataset.b=1}n.style.display='';n.querySelectorAll('a').forEach(x=>{const on=x.dataset.h===a;x.classList.toggle('on',on);if(on&&ch){x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')}})}
 function showPop(){const p=S.settings.popup;if(!p||!p.on||!p.text)return;if(POPD)return;POPD=1;
  const d=document.createElement('div');d.id='pop';d.innerHTML='<div class="pcd"><div class="pi">'+(p.img?'<img src="'+E(p.img)+'" alt="">':'<div class="pf">WELCOME<br>PRIME TOP UP</div>')+'</div><div class="pt">'+E(p.text).replace(/\n/g,'<br>')+'</div>'+(p.btn?(p.link?'<a class="pb" href="'+E(p.link)+'" target="_blank" rel="noopener">'+E(p.btn)+'</a>':'<button class="pb" onclick="document.getElementById(\'pop\').remove()">'+E(p.btn)+'</button>'):'')+'<button class="px" onclick="document.getElementById(\'pop\').remove()">✕ CLOSE</button></div>';document.body.appendChild(d)}
