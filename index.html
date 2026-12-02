@@ -2,6 +2,13 @@
 <html lang="bn"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prime Top Up</title>
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prime Top Up">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--tx:#141a2b;--mut:#6b7488;--bd:#e3e7f0;--red:#e60000;--soft:#ffecec;--ok:#12803c;--okb:#e2f6e9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1320;--card:#1a2033;--tx:#eef1fa;--mut:#9aa3ba;--bd:#2b3350;--soft:#3a1a22;--okb:#12301f;--ok:#4cd98a}}
@@ -269,4 +276,5 @@ A.onAuthStateChanged(u=>{offs.forEach(f=>f());offs=[];RECV='';HAD='';S.me=u?u.ui
 function pwEye(){document.querySelectorAll('input[type=password]:not([data-e])').forEach(i=>{i.dataset.e=1;const w=document.createElement('div');w.style.position='relative';i.parentNode.insertBefore(w,i);w.appendChild(i);i.style.paddingRight='64px';const b=document.createElement('span');b.textContent='Show';b.style.cssText='position:absolute;right:14px;top:50%;margin-top:-3px;transform:translateY(-50%);color:var(--red);font-weight:700;font-size:13px;cursor:pointer;user-select:none';b.onclick=()=>{const s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Hide':'Show'};w.appendChild(b)})}
 new MutationObserver(pwEye).observe(document.body,{childList:true,subtree:true});
 R();
-</script></body></html>
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){})})}</script>
+</body></html>
